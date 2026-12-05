@@ -1,0 +1,19 @@
+{
+  "name": "fresh-meat-commerce",
+  "private": true,
+  "workspaces": [
+    "services/fresh-meat-commerce-storefront",
+    "services/fresh-meat-commerce-admin",
+    "services/fresh-meat-commerce-api",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "start": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --workspace=packages/contracts && npm run build --workspace=services/fresh-meat-commerce-storefront && npm run build --workspace=services/fresh-meat-commerce-admin && npm run build --workspace=services/fresh-meat-commerce-api",
+    "test": "npm test --workspace=services/fresh-meat-commerce-api",
+    "emulators:start": "docker compose up -d",
+    "emulators:stop": "docker compose down",
+    "emulators:clean": "docker compose down -v"
+  }
+}

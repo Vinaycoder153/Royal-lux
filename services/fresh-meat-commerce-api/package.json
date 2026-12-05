@@ -1,0 +1,22 @@
+{
+  "name": "@fresh-meat/commerce-api",
+  "private": true,
+  "version": "1.0.0",
+  "main": "dist/fresh-meat-commerce-api/src/functions/*.js",
+  "scripts": {
+    "build": "tsc",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "start": "func start",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.9.0",
+    "@fresh-meat/contracts": "1.0.0",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  }
+}
