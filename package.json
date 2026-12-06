@@ -7,6 +7,9 @@
     "services/fresh-meat-commerce-api",
     "packages/contracts"
   ],
+  "optionalDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "4.70.0"
+  },
   "scripts": {
     "start": "node scripts/dev.mjs",
     "dev": "node scripts/dev.mjs",
