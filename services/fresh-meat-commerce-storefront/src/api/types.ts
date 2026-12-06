@@ -13,7 +13,7 @@ export interface ApiClient {
     paymentSelection: 'Confirm with the team';
   }): Promise<Order>;
   getCurrentUser(): Promise<User | null>;
-  login(email: string, password: string): Promise<User>;
+  login(email: string): Promise<User>;
   logout(): Promise<void>;
-  createAccount(name: string, email: string, password: string): Promise<User>;
+  createAccount(name: string, email: string): Promise<User>;
 }

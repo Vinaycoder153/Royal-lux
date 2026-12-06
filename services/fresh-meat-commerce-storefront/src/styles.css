@@ -1168,6 +1168,16 @@ footer > div {
   font-weight: 700;
   white-space: nowrap;
 }
+.product-price-group {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+.unit-price {
+  color: var(--royal-muted);
+  font-size: 8px;
+  white-space: nowrap;
+}
 .quick-add {
   width: 100%;
   display: flex;

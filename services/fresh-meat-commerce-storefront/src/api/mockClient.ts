@@ -1,6 +1,6 @@
 import type { ApiClient } from './types';
 import { getPreviewState } from './previewState';
-import { locations, orders, products, seededUser } from '../mocks/data';
+import { locations, orders, products } from '../mocks/data';
 
 async function resolvePreview<T>(value: T): Promise<T> {
   const state = getPreviewState();
@@ -58,17 +58,15 @@ export const mockClient: ApiClient = {
     return order;
   },
   async getCurrentUser() {
-    return resolvePreview(seededUser);
+    return null;
   },
-  async login(email: string, password: string) {
-    void password;
-    return resolvePreview({ ...seededUser, email });
+  async login(email: string) {
+    return resolvePreview({ id: 'demo-user', name: 'Demo shopper', email });
   },
   async logout() {
     await new Promise((resolve) => setTimeout(resolve, 100));
   },
-  async createAccount(name: string, email: string, password: string) {
-    void password;
-    return resolvePreview({ id: 'new-user', name, email });
+  async createAccount(name: string, email: string) {
+    return resolvePreview({ id: 'demo-user', name, email });
   },
 };

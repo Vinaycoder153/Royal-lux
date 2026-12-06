@@ -177,7 +177,7 @@ export default function RoyalLuxeApp() {
 
   return (
     <div className="royal-app">
-      <div className="service-ribbon"><span>AN ELEVATED MARKET, DELIVERED WITH CARE</span><span className="ribbon-right">A thoughtful edit for everyday tables <span aria-hidden="true">·</span> Est. 2026</span></div>
+      <div className="service-ribbon"><span>LOCAL DEMO · SAMPLE PRODUCTS &amp; PRICES</span><span className="ribbon-right">No real orders, payments, or live inventory</span></div>
       <header className="site-header">
         <button className="wordmark" onClick={() => { setView('shop'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="Royal Luxe home">
           <span className="wordmark-seal">RL</span><span className="wordmark-copy"><strong>ROYAL LUXE</strong><small>FRESH MARKET</small></span>
@@ -309,6 +309,7 @@ export default function RoyalLuxeApp() {
 function ProductCard({ product, index, onAdd, onOpen }: { product: Product; index: number; onAdd: (product: Product, variant: Variant) => void; onOpen: (product: Product) => void }) {
   const [variantId, setVariantId] = useState(product.variants[0]?.id ?? '');
   const selected = product.variants.find((variant) => variant.id === variantId) ?? product.variants[0];
+  const unitPrice = selected ? formatUnitPrice(selected) : null;
   return (
     <article className="product-card" style={{ animationDelay: `${Math.min(index, 5) * 70}ms` }}>
       <button className="product-photo" onClick={() => onOpen(product)} aria-label={`View ${product.name}`}>
@@ -321,7 +322,7 @@ function ProductCard({ product, index, onAdd, onOpen }: { product: Product; inde
       <p className="product-freshness">{product.freshness}</p>
       <div className="product-buy-row">
         <label className="weight-select"><select aria-label={`Choose weight for ${product.name}`} value={variantId} onChange={(event) => setVariantId(event.currentTarget.value)}>{product.variants.map((variant) => <option key={variant.id} value={variant.id}>{variant.weight} · {variant.label}</option>)}</select><ChevronDown size={13} /></label>
-        <strong className="product-price">₹{selected?.price ?? 0}</strong>
+        <div className="product-price-group"><strong className="product-price">₹{selected?.price ?? 0}</strong>{unitPrice && <small className="unit-price">{unitPrice}</small>}</div>
       </div>
       <button className="quick-add" onClick={() => selected && onAdd(product, selected)}><span>Add to bag</span><Plus size={16} /></button>
     </article>
@@ -360,15 +361,14 @@ function AuthView({ mode, onBack, onCreate, onAuthenticated }: { mode: 'login' |
     const form = new FormData(event.currentTarget);
     const name = String(form.get('name') ?? '').trim();
     const email = String(form.get('email') ?? '').trim();
-    const password = String(form.get('password') ?? '');
-    if ((mode === 'create' && !name) || !email.includes('@') || password.length < 6) {
-      setMessage(mode === 'create' ? 'Enter a name, a valid email and a password of at least 6 characters.' : 'Enter a valid email and a password of at least 6 characters.');
+    if ((mode === 'create' && !name) || !email.includes('@')) {
+      setMessage(mode === 'create' ? 'Enter a name and a valid email to continue in the demo.' : 'Enter a valid email to continue in the demo.');
       return;
     }
     setPending(true);
     setMessage('');
     try {
-      const nextUser = mode === 'create' ? await api.createAccount(name, email, password) : await api.login(email, password);
+      const nextUser = mode === 'create' ? await api.createAccount(name, email) : await api.login(email);
       onAuthenticated(nextUser);
     } catch (caught) {
       setMessage(caught instanceof Error ? caught.message : 'We could not complete that request.');
@@ -376,7 +376,7 @@ function AuthView({ mode, onBack, onCreate, onAuthenticated }: { mode: 'login' |
       setPending(false);
     }
   }
-  return <main className="auth-page"><button className="back-link" onClick={onBack}>← Back to market</button><form className="auth-panel" onSubmit={(event) => void submit(event)}><p className="eyebrow">Royal Luxe account</p><h1>{mode === 'create' ? <>Make room<br />at the table.</> : <>Welcome<br /><em>back.</em></>}</h1><p>{mode === 'create' ? 'Keep your market details and orders together.' : 'Your market, just as you left it.'}</p>{mode === 'create' && <label>Your name<input name="name" autoComplete="name" required /></label>}<label>Email address<input name="email" type="email" autoComplete="email" defaultValue={mode === 'login' ? 'aarav@example.com' : undefined} required /></label><label>Password<input name="password" type="password" autoComplete={mode === 'create' ? 'new-password' : 'current-password'} minLength={6} required /></label>{message && <p className="form-error" role="alert">{message}</p>}<button className="button button-forest full-button" disabled={pending}>{pending ? 'One moment…' : mode === 'create' ? 'Create account' : 'Sign in'} <ArrowRight size={16} /></button><button className="auth-switch" type="button" onClick={onCreate}>{mode === 'create' ? 'Already have an account? Sign in' : 'New to the market? Create an account'}</button></form></main>;
+  return <main className="auth-page"><button className="back-link" onClick={onBack}>← Back to market</button><form className="auth-panel" onSubmit={(event) => void submit(event)}><p className="eyebrow">Demo account only</p><h1>{mode === 'create' ? <>Make room<br />at the table.</> : <>Welcome<br /><em>back.</em></>}</h1><p>This local preview does not authenticate users or save account details. Do not enter a password.</p>{mode === 'create' && <label>Your name<input name="name" autoComplete="name" required /></label>}<label>Email address<input name="email" type="email" autoComplete="email" required /></label>{message && <p className="form-error" role="alert">{message}</p>}<button className="button button-forest full-button" disabled={pending}>{pending ? 'One moment…' : mode === 'create' ? 'Continue in demo' : 'Continue as demo shopper'} <ArrowRight size={16} /></button><button className="auth-switch" type="button" onClick={onCreate}>{mode === 'create' ? 'Already tried the demo? Sign in' : 'New to the market? Create a demo profile'}</button></form></main>;
 }
 
 function ProductSkeleton() {
@@ -397,4 +397,13 @@ function imageFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   if (image.dataset.fallbackApplied) return;
   image.dataset.fallbackApplied = 'true';
   image.src = `https://picsum.photos/seed/royal-luxe-market/900/700`;
+}
+
+function formatUnitPrice(variant: Variant): string | null {
+  const match = variant.weight.match(/^(\d+(?:\.\d+)?)\s*(g|kg)$/i);
+  if (!match) return null;
+  const amount = Number(match[1]);
+  const kilograms = match[2].toLowerCase() === 'kg' ? amount : amount / 1000;
+  if (!Number.isFinite(kilograms) || kilograms <= 0) return null;
+  return `₹${Math.round(variant.price / kilograms).toLocaleString('en-IN')}/kg`;
 }

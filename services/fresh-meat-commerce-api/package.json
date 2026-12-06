@@ -12,10 +12,12 @@
   "dependencies": {
     "@azure/functions": "^4.9.0",
     "@fresh-meat/contracts": "1.0.0",
+    "pg": "^8.16.3",
     "zod": "^4.1.13"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.5",
     "typescript": "^5.9.3",
     "vitest": "^4.0.16"
   }
