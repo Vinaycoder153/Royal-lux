@@ -1,0 +1,94 @@
+<svg width="1600" height="620" viewBox="0 0 1600 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="90" y1="30" x2="1510" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102E27"/>
+      <stop offset="0.52" stop-color="#174A3B"/>
+      <stop offset="1" stop-color="#081C18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1195 275) rotate(90) scale(325 390)">
+      <stop stop-color="#C6A56B" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#C6A56B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="1000" y1="120" x2="1420" y2="530" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0D9A6"/>
+      <stop offset="0.45" stop-color="#C6A56B"/>
+      <stop offset="1" stop-color="#8D6C3D"/>
+    </linearGradient>
+    <linearGradient id="boxFront" x1="1090" y1="270" x2="1270" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1C6A50"/>
+      <stop offset="1" stop-color="#0A352B"/>
+    </linearGradient>
+    <linearGradient id="boxSide" x1="1260" y1="260" x2="1420" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#174B3A"/>
+      <stop offset="1" stop-color="#08251F"/>
+    </linearGradient>
+    <linearGradient id="boxTop" x1="1100" y1="190" x2="1390" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34765A"/>
+      <stop offset="1" stop-color="#164433"/>
+    </linearGradient>
+    <filter id="shadow" x="970" y="125" width="560" height="500" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <pattern id="grain" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="13" r="1" fill="#F8F5ED" fill-opacity="0.09"/>
+      <circle cx="60" cy="50" r="1" fill="#F8F5ED" fill-opacity="0.06"/>
+      <circle cx="30" cy="78" r="0.8" fill="#F8F5ED" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="620" rx="30" fill="url(#bg)"/>
+  <rect width="1600" height="620" rx="30" fill="url(#glow)"/>
+  <rect width="1600" height="620" rx="30" fill="url(#grain)"/>
+  <circle cx="1250" cy="290" r="245" stroke="#C6A56B" stroke-opacity="0.14"/>
+  <circle cx="1250" cy="290" r="195" stroke="#C6A56B" stroke-opacity="0.11" stroke-dasharray="4 10"/>
+  <ellipse cx="1250" cy="515" rx="245" ry="40" fill="#020907" fill-opacity="0.62" filter="url(#shadow)"/>
+
+  <!-- decorative ingredient-inspired shapes -->
+  <g opacity="0.9">
+    <path d="M1420 142C1467 100 1513 116 1517 154C1521 192 1478 221 1438 201C1410 187 1399 162 1420 142Z" fill="#6D8C57" fill-opacity="0.78"/>
+    <path d="M1432 187C1460 154 1485 140 1507 139" stroke="#D0C28A" stroke-opacity="0.65" stroke-width="2"/>
+    <circle cx="1030" cy="190" r="24" fill="#C6A56B" fill-opacity="0.18" stroke="#D7BD8B" stroke-opacity="0.6"/>
+    <circle cx="1030" cy="190" r="7" fill="#EAD7AC" fill-opacity="0.75"/>
+    <circle cx="1460" cy="350" r="15" fill="#D6B97F" fill-opacity="0.2" stroke="#D6B97F" stroke-opacity="0.6"/>
+    <circle cx="1460" cy="350" r="4" fill="#EBD6A6"/>
+    <path d="M1005 390C976 365 982 329 1012 320C1045 311 1060 348 1040 376C1028 394 1016 399 1005 390Z" fill="#B4C49A" fill-opacity="0.48"/>
+    <path d="M1000 380C1012 362 1023 345 1041 329" stroke="#E4E8CE" stroke-opacity="0.6" stroke-width="2"/>
+  </g>
+
+  <!-- isometric premium delivery box -->
+  <g>
+    <path d="M1090 270L1264 185L1430 275L1254 370L1090 270Z" fill="url(#boxTop)" stroke="url(#gold)" stroke-width="2"/>
+    <path d="M1090 270L1254 370V520L1090 423V270Z" fill="url(#boxFront)" stroke="#C6A56B" stroke-opacity="0.78" stroke-width="2"/>
+    <path d="M1254 370L1430 275V425L1254 520V370Z" fill="url(#boxSide)" stroke="#C6A56B" stroke-opacity="0.62" stroke-width="2"/>
+    <path d="M1165 234L1330 326L1254 370L1090 270L1165 234Z" fill="#D0B47B" fill-opacity="0.12" stroke="#E4CC99" stroke-opacity="0.5"/>
+    <path d="M1254 370V520" stroke="#E0C38B" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M1090 270L1254 370L1430 275" stroke="#E6D0A3" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M1184 324L1254 364L1329 323" stroke="#D9BD87" stroke-opacity="0.72" stroke-width="2"/>
+    <rect x="1184" y="405" width="91" height="58" rx="8" fill="#0B2B23" fill-opacity="0.84" stroke="#C6A56B" stroke-opacity="0.85"/>
+    <path d="M1228 418C1215 418 1207 427 1207 438C1207 449 1216 456 1228 456C1240 456 1249 449 1249 438C1249 427 1241 418 1228 418Z" stroke="#D9BE89" stroke-width="1.5"/>
+    <path d="M1228 423C1220 433 1220 442 1228 451C1237 442 1237 433 1228 423Z" fill="#D9BE89" fill-opacity="0.8"/>
+    <text x="1229" y="480" text-anchor="middle" fill="#E8D8B8" font-family="Georgia,serif" font-size="10" letter-spacing="3">ROYAL LUXE</text>
+  </g>
+
+  <!-- floating leaves -->
+  <g>
+    <path d="M1373 190C1381 151 1411 139 1439 151C1435 181 1410 204 1373 190Z" fill="#77996B" stroke="#B3C69C" stroke-opacity="0.75"/>
+    <path d="M1379 188C1398 174 1416 161 1432 155" stroke="#D7E1C5" stroke-opacity="0.7" stroke-width="2"/>
+    <path d="M1068 292C1039 271 1044 242 1068 229C1093 244 1100 273 1068 292Z" fill="#7B9A67" fill-opacity="0.8" stroke="#C5D1A9" stroke-opacity="0.65"/>
+    <path d="M1068 284C1067 263 1068 248 1068 235" stroke="#E0E8D2" stroke-opacity="0.65" stroke-width="2"/>
+  </g>
+
+  <!-- typography -->
+  <g>
+    <text x="112" y="151" fill="#D2B982" font-family="Arial,sans-serif" font-size="15" letter-spacing="5">A NEW STANDARD IN FRESH FOOD</text>
+    <text x="108" y="250" fill="#F8F5ED" font-family="Georgia,serif" font-size="76" letter-spacing="-2">Freshness,</text>
+    <text x="108" y="335" fill="#F8F5ED" font-family="Georgia,serif" font-size="76" letter-spacing="-2">delivered</text>
+    <text x="108" y="420" fill="#E0C38B" font-family="Georgia,serif" font-size="76" font-style="italic" letter-spacing="-2">differently.</text>
+    <path d="M112 462H420" stroke="#C6A56B" stroke-opacity="0.8" stroke-width="1.5"/>
+    <text x="112" y="502" fill="#E5E7DA" font-family="Arial,sans-serif" font-size="19" letter-spacing="1.4">Premium cuts. Fresh essentials.</text>
+    <text x="112" y="533" fill="#E5E7DA" font-family="Arial,sans-serif" font-size="19" letter-spacing="1.4">A more thoughtful way to shop.</text>
+  </g>
+  <text x="1490" y="576" text-anchor="end" fill="#D2B982" fill-opacity="0.72" font-family="Arial,sans-serif" font-size="11" letter-spacing="3">PREMIUM FRESH-FOOD COMMERCE</text>
+</svg>
