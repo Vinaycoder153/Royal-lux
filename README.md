@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/royal-luxe-hero.svg" alt="Royal Luxe — premium fresh-food commerce" width="100%" />
+  <img src="royal-luxe-hero.svg" alt="Royal Luxe — premium fresh-food commerce" width="100%" />
   <br />
   <h1>ROYAL LUXE</h1>
   <h3>Freshness, delivered differently.</h3>
